@@ -1,0 +1,237 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&family=Road+Rage&display=swap');
+
+:root {
+  --font-poppins: 'Poppins', sans-serif;
+  --font-roadrage: 'Road Rage', cursive, sans-serif;
+  --font-display: 'Road Rage', cursive, sans-serif;
+  --font-body: 'Poppins', sans-serif;
+
+  --color-border: #263238;
+  --color-hero-bg: #FDEEC8;
+  --color-sage-dark: #4d756e;
+  --color-sage-light: #ecebd9;
+  --color-peach: #f6e3ce;
+  --color-terracotta: #de6b48;
+  --color-slate: #5F6B6D;
+  --color-footer-teal: #3f726d;
+
+  --card-salmon: #F7695FCC;
+  --card-yellow: #f9d371;
+  --card-purple: #cdb4db;
+  --card-mint: #a3c9a8;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-hero-bg);
+  color: #263238;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-heading {
+  font-family: var(--font-roadrage);
+  letter-spacing: 0.03em;
+}
+
+/* Custom Neubrutalist Scrollbar for Dropdowns */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 9999px;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: #437067;
+  border-radius: 9999px;
+  border: 1px solid #263238;
+}
+
+/* Neubrutalism Utilities */
+.neo-box {
+  border: 3px solid var(--color-border);
+  box-shadow: 5px 5px 0px var(--color-border);
+  border-radius: 20px;
+  transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.neo-box-sm {
+  border: 2px solid var(--color-border);
+  box-shadow: 3px 3px 0px var(--color-border);
+  border-radius: 14px;
+}
+
+.neo-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-border);
+  box-shadow: 4px 4px 0px var(--color-border);
+  border-radius: 20px;
+  font-family: var(--font-poppins);
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+  user-select: none;
+}
+
+.neo-button:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px var(--color-border);
+}
+
+.neo-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px var(--color-border);
+}
+
+.neo-card {
+  border: 3px solid var(--color-border);
+  box-shadow: 6px 6px 0px var(--color-border);
+  border-radius: 24px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.neo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 8px 10px 0px var(--color-border);
+}
+
+/* Layout Containers */
+.section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* Navigation Pill */
+.nav-pill {
+  background: #ffffff;
+  border: 3px solid var(--color-border);
+  box-shadow: 3px 3px 0px var(--color-border);
+  border-radius: 9999px;
+  padding: 0.4rem 1.2rem;
+}
+
+/* Wavy Dual Ribbon Divider */
+.wavy-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin-top: -1px;
+}
+
+/* Responsive Grid helpers */
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+@media (max-width: 1024px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .grid-4 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Custom Tailwind Utility Helpers */
+.border-3 {
+  border-width: 3px !important;
+}
+
+.border-b-3 {
+  border-bottom-width: 3px !important;
+}
+
+.font-poppins {
+  font-family: var(--font-poppins) !important;
+}
+
+.font-roadrage {
+  font-family: var(--font-roadrage) !important;
+  letter-spacing: 0.03em;
+}
+
+/* Noise & Grain Effect Overlay */
+.noise-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+.button-noise-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.65;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilterBtn'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilterBtn)'/%3E%3C/svg%3E");
+}
+
+.font-body {
+  font-family: var(--font-body) !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleUp {
+  from {
+    transform: scale(0.95);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.2s ease-out forwards;
+}
+
+.animate-scale-up {
+  animation: scaleUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
